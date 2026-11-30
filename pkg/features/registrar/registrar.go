@@ -14,6 +14,7 @@ import (
 	persistenthistories "github.com/openshift/ocm-container/pkg/features/persistent-histories"
 	"github.com/openshift/ocm-container/pkg/features/personalization"
 	"github.com/openshift/ocm-container/pkg/features/ports"
+	rosaboundary "github.com/openshift/ocm-container/pkg/features/rosa-boundary"
 )
 
 // the registrar package registers the various features by
@@ -77,6 +78,10 @@ var featureFlags = []flag{
 	{
 		Name:    ports.FeatureFlagName,
 		HelpMsg: ports.FlagHelpMessage,
+	},
+	{
+		Name:    rosaboundary.FeatureFlagName,
+		HelpMsg: rosaboundary.FlagHelpMessage,
 	},
 }
 
