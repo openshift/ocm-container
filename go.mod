@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
-	github.com/onsi/ginkgo/v2 v2.34.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/openshift-online/ocm-common v0.0.51
 	github.com/openshift-online/ocm-sdk-go v0.1.522
