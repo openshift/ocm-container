@@ -9,7 +9,7 @@ require (
 	github.com/openshift-online/ocm-common v0.0.51
 	github.com/openshift-online/ocm-sdk-go v0.1.522
 	github.com/sirupsen/logrus v1.10.2
-	github.com/spf13/afero v1.15.0
+	github.com/spf13/afero v1.16.1
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
