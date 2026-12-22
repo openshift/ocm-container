@@ -288,6 +288,14 @@ RUN --mount=type=secret,id=GITHUB_TOKEN \
 RUN tar --extract --gunzip --no-same-owner --directory /${OUTPUT_DIR} oc-nodepp --file *.tar.gz
 RUN chmod +x /${OUTPUT_DIR}/oc-nodepp
 
+### rosa-boundary-builder: compile rosa-boundary from source (requires Go 1.27+)
+FROM golang:1.27 AS rosa-boundary-builder
+ARG ROSA_BOUNDARY_VERSION=main
+WORKDIR /build
+RUN git clone --depth 1 --branch ${ROSA_BOUNDARY_VERSION} \
+    https://github.com/openshift-online/rosa-boundary.git .
+RUN CGO_ENABLED=0 go build -ldflags "-s -w" -o /out/rosa-boundary ./cmd/rosa-boundary/
+
 ### ssm-plugin-builder: download, pin and GPG-verify the Session Manager plugin RPM
 FROM tools-base as ssm-plugin-builder
 ARG OUTPUT_DIR="/opt"
@@ -387,6 +395,10 @@ RUN ocm completion bash > /etc/bash_completion.d/omc
 
 COPY --from=oc-nodepp-builder /${OUTPUT_DIR}/oc-nodepp ${BIN_DIR}
 RUN oc-nodepp --help
+
+COPY --from=rosa-boundary-builder /out/rosa-boundary ${BIN_DIR}
+RUN rosa-boundary version
+RUN rosa-boundary completion bash > /etc/bash_completion.d/rosa-boundary
 
 # Install utils
 COPY utils/bin /root/.local/bin
