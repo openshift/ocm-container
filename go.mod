@@ -4,10 +4,10 @@ go 1.26.7
 
 require (
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
-	github.com/onsi/ginkgo/v2 v2.40.1
-	github.com/onsi/gomega v1.47.3
+	github.com/onsi/ginkgo/v2 v2.40.2
+	github.com/onsi/gomega v1.47.4
 	github.com/openshift-online/ocm-common v0.0.51
-	github.com/openshift-online/ocm-sdk-go v0.1.522
+	github.com/openshift-online/ocm-sdk-go v0.1.523
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/afero v1.16.1
 	github.com/spf13/cobra v1.10.2
@@ -52,8 +52,8 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/mtibben/percent v0.2.1 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/openshift-online/ocm-api-model/clientapi v0.0.474 // indirect
-	github.com/openshift-online/ocm-api-model/model v0.0.474 // indirect
+	github.com/openshift-online/ocm-api-model/clientapi v0.0.476 // indirect
+	github.com/openshift-online/ocm-api-model/model v0.0.476 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
